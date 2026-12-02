@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Berkshire Swash', Georgia, 'Times New Roman', serif;
+    --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --cyg-red: #C81D25;
+    --cyg-red-dark: #9E141B;
+    --cyg-green: #4C7C2A;
+    --cyg-green-dark: #385E1E;
+    --cyg-gold: #D4AF37;
+    --cyg-gold-soft: #E9D38B;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    margin: 0;
+    background-color: #f4f3ed;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(76, 124, 42, 0.07) 0%, transparent 40%);
+  }
+}
+
+/* Native <dialog> modal best practices */
+dialog.native-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: min(94dvw, 30rem);
+  inline-size: 100%;
+  max-block-size: 92dvh;
+  overflow: visible;
+}
+
+dialog.native-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.native-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+dialog.native-dialog[open] {
+  animation: dialog-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Container query typography for bingo squares so 5x5 fits cleanly even on 320px screens */
+.bingo-cell {
+  container-type: inline-size;
+}
+
+.bingo-prompt {
+  font-size: clamp(0.56rem, 11.2cqi, 0.86rem);
+  line-height: 1.18;
+}
+
+.bingo-free-title {
+  font-size: clamp(0.7rem, 16cqi, 1.15rem);
+  line-height: 1.08;
+}
+
+.bingo-person-name {
+  font-size: clamp(0.54rem, 11.5cqi, 0.8rem);
+  line-height: 1.15;
+}
+
+@keyframes bingo-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+  }
+}
+
+.winning-square-glow {
+  animation: bingo-pulse 1.8s infinite;
+}
+
+/* Keep media elements block-level inside cells */
+.bingo-media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
